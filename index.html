@@ -3,16 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>kekenium</title>
+<title>kekenium - リンク集</title>
 <style>
-  body { font-family: sans-serif; margin: 2rem; line-height: 1.7; color: #222; }
-  main { max-width: 40rem; margin: 0 auto; }
+  :root {
+    --bg: #FCFCFC;
+    --surface: #FFFFFF;
+    --border: #ABABAB;
+    --text: #393939;
+    --subtext: #525252;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Roboto", "Noto Sans JP", sans-serif;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+  main {
+    max-width: 28rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+    text-align: center;
+  }
+  h1 { font-size: 1.75rem; margin: 0 0 0.25rem; }
+  .tagline { color: var(--subtext); margin: 0 0 2rem; font-size: 0.95rem; }
+  .links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .links a {
+    display: block;
+    padding: 0.9rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .links a:hover, .links a:active { background: #F0F0F0; }
+  .links .handle { display: block; font-size: 0.8rem; color: var(--subtext); font-weight: 400; }
+  footer { margin-top: 2.5rem; font-size: 0.8rem; color: var(--subtext); }
 </style>
 </head>
 <body>
 <main>
   <h1>kekenium</h1>
-  <p>準備中です。</p>
+  <p class="tagline">リンク集</p>
+  <nav class="links">
+    <a href="https://x.com/keke_823">X<span class="handle">@keke_823</span></a>
+    <a href="https://www.youtube.com/@%E3%81%91%E3%81%91%E3%81%AB%E3%81%86%E3%82%80">YouTube<span class="handle">@けけにうむ</span></a>
+    <a href="https://github.com/kekenium">GitHub<span class="handle">kekenium</span></a>
+  </nav>
+  <footer>© 2026 kekenium</footer>
 </main>
 </body>
 </html>
