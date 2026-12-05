@@ -13,6 +13,7 @@
     height: 100%;
     background: #000;
     overflow: hidden;
+    font-family: "Roboto", "Noto Sans JP", sans-serif;
   }
   video {
     position: fixed;
@@ -22,30 +23,187 @@
     object-fit: contain;
     background: #000;
   }
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    padding: 1rem;
+  }
+  .backdrop[hidden] { display: none; }
+  .card {
+    background: #FCFCFC;
+    color: #393939;
+    border-radius: 16px;
+    max-width: 30rem;
+    width: 100%;
+    padding: 1.75rem;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  }
+  .card h1 {
+    font-size: 1.15rem;
+    margin: 0 0 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #525252;
+    margin: 0 0 1rem;
+  }
+  .card a.policy {
+    color: #525252;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    margin-top: 1.25rem;
+  }
+  .btn {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 999px;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    border: 1px solid #ABABAB;
+    background: #FFFFFF;
+    color: #393939;
+  }
+  .btn.primary {
+    background: #393939;
+    border-color: #393939;
+    color: #FCFCFC;
+  }
+  .details {
+    border-top: 1px solid #E3E3E3;
+    margin-top: 1rem;
+    padding-top: 1rem;
+  }
+  .details[hidden] { display: none; }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.45rem 0;
+    font-size: 0.9rem;
+  }
+  .row small {
+    display: block;
+    color: #525252;
+    font-size: 0.75rem;
+    margin-top: 0.15rem;
+  }
+  .switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex: none;
+  }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .track {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: #B9B9B9;
+    transition: background 0.2s;
+  }
+  .track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #FCFCFC;
+    transition: transform 0.2s;
+  }
+  .switch input:checked + .track { background: #393939; }
+  .switch input:checked + .track::after { transform: translateX(20px); }
+  .switch input:disabled + .track { opacity: 0.6; }
 </style>
 </head>
 <body>
 <video id="v" src="rickroll.mp4" autoplay muted loop playsinline></video>
+
+<div class="backdrop" id="backdrop">
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="cc-title">
+    <h1 id="cc-title">🍪 クッキーの使用について</h1>
+    <p>
+      当サイトでは、サービスの向上と快適な体験の提供のため、クッキーを使用しています。
+      「すべて受け入れる」をクリックすると、クッキーの使用に同意したことになります。
+      詳しくは<a class="policy" id="policy-link">クッキーポリシー</a>をご覧ください。
+    </p>
+    <div class="details" id="details" hidden>
+      <div class="row">
+        <div>必須クッキー<small>サイトの動作に必要なため、無効にできません</small></div>
+        <label class="switch"><input type="checkbox" checked disabled><span class="track"></span></label>
+      </div>
+      <div class="row">
+        <div>分析クッキー<small>利用状況を分析し、サービス改善に役立てます</small></div>
+        <label class="switch"><input type="checkbox" checked><span class="track"></span></label>
+      </div>
+      <div class="row">
+        <div>広告クッキー<small>あなたに合ったコンテンツを表示します</small></div>
+        <label class="switch"><input type="checkbox" checked><span class="track"></span></label>
+      </div>
+      <div class="buttons">
+        <button class="btn primary" data-go>設定を保存</button>
+      </div>
+    </div>
+    <div class="buttons" id="main-buttons">
+      <button class="btn" id="detail-button">詳細を見る</button>
+      <button class="btn" data-go>受け入れる</button>
+      <button class="btn primary" data-go>すべて受け入れる</button>
+    </div>
+  </div>
+</div>
+
 <script>
   var v = document.getElementById('v');
-  // 音あり自動再生が許可されている環境ではそのまま音を出す
-  v.muted = false;
+  var backdrop = document.getElementById('backdrop');
+
+  // 裏ではミュートで再生だけ始めておく
   var p = v.play();
-  if (p) {
-    p.catch(function () {
-      // ブロックされたらミュートで再生を始め、最初の操作で音を出す
-      v.muted = true;
-      v.play();
-    });
-  }
-  function unmute() {
+  if (p) p.catch(function () {});
+
+  function go() {
+    backdrop.hidden = true;
     v.muted = false;
     v.volume = 1;
     v.play();
+    var request = document.documentElement.requestFullscreen ||
+      document.documentElement.webkitRequestFullscreen;
+    if (request) {
+      try {
+        var r = request.call(document.documentElement);
+        if (r && r.catch) r.catch(function () {});
+      } catch (e) {}
+    }
   }
-  ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) {
-    window.addEventListener(ev, unmute, { once: true });
+
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', go);
   });
+
+  function showDetails() {
+    document.getElementById('details').hidden = false;
+    document.getElementById('main-buttons').style.display = 'none';
+  }
+  document.getElementById('detail-button').addEventListener('click', showDetails);
+  document.getElementById('policy-link').addEventListener('click', showDetails);
 </script>
 </body>
 </html>
