@@ -26,14 +26,38 @@
   .backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: #FCFCFC;
     display: flex;
     align-items: center;
     justify-content: center;
     z-index: 10;
     padding: 1rem;
+  }
+  .fake-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #E3E3E3;
+    background: #FFFFFF;
+  }
+  .fake-header .logo {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #393939;
+  }
+  .fake-header nav {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.85rem;
+    color: #525252;
+  }
+  @media (max-width: 480px) {
+    .fake-header nav { display: none; }
   }
   .backdrop[hidden] { display: none; }
   .card {
@@ -139,6 +163,10 @@
 <video id="v" src="rickroll.mp4" autoplay muted loop playsinline></video>
 
 <div class="backdrop" id="backdrop">
+  <header class="fake-header">
+    <div class="logo">kekenium</div>
+    <nav><span>ホーム</span><span>プロフィール</span><span>お問い合わせ</span></nav>
+  </header>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="cc-title">
     <h1 id="cc-title">🍪 クッキーの使用について</h1>
     <p>
